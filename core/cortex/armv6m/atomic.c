@@ -291,24 +291,36 @@ unsigned char atomicFetchSubUC(unsigned char *pointer, unsigned char value)
   return result;
 }
 /*----------------------------------------------------------------------------*/
-unsigned long atomicLoadUL(/*volatile*/const unsigned long *pointer)
+unsigned long atomicLoadUL(const unsigned long *pointer)
 {
-  return *pointer;
+  const unsigned long value = *((volatile const unsigned long *)pointer);
+
+  barrier();
+  return value;
 }
 /*----------------------------------------------------------------------------*/
-unsigned int atomicLoadU(/*volatile*/const unsigned int *pointer)
+unsigned int atomicLoadU(const unsigned int *pointer)
 {
-  return *pointer;
+  const unsigned int value = *((volatile const unsigned int *)pointer);
+
+  barrier();
+  return value;
 }
 /*----------------------------------------------------------------------------*/
 unsigned short atomicLoadUS(const unsigned short *pointer)
 {
-  return *pointer;
+  const unsigned short value = *((volatile const unsigned short *)pointer);
+
+  barrier();
+  return value;
 }
 /*----------------------------------------------------------------------------*/
 unsigned char atomicLoadUC(const unsigned char *pointer)
 {
-  return *pointer;
+  const unsigned char value = *((volatile const unsigned char *)pointer);
+
+  barrier();
+  return value;
 }
 /*----------------------------------------------------------------------------*/
 bool compareExchangePointer(void *pointer, void *expected, void *desired)

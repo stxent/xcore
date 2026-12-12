@@ -14,6 +14,7 @@ These rules define the formatting style for C code. They are intended to ensure 
   ```
 * The `<AUTHOR>` placeholder must contain the full name of the creator. If the author is unknown, use "Author".
 * A single empty line must be placed immediately after this file header block, before the opening include guard directive.
+* **Include Directives**: Do not add unnecessary includes; when adding a new include file, verify that it is really needed and not already pulled in by the other included files. When an already-included file is obviously no longer needed, remove it.
 
 ## 2. Indentation Rules
 
@@ -235,6 +236,7 @@ While braces (`{}`) can be omitted for single-statement bodies, they are **stric
   #endif
   }
   ```
+* **Function Prototypes**: Write function prototypes without argument names. Names may be added when the prototype has a Doxygen-formatted comment.
 
 ## 13. Const Correctness
 
@@ -271,7 +273,25 @@ Any local pointer variable whose address target is not modified after its initia
 * **Containers**: When utilizing basic data structures, prefer types defined in the `xcore` library (e.g., specific list, queue, or array implementations provided by `xcore`). Do not implement custom structures if an `xcore` equivalent exists.
 * **CRC Calculations**: Use the CRC utility functions provided by the `xcore` library rather than implementing custom CRC algorithms.
 
-## 16. OOP Approach in C
+## 16. Doxygen Comments
+
+* **Applicability**: Doxygen comments are recommended for public API functions declared in headers. A block carrying the `@file` tag may follow the license header to document the module as a whole.
+* **Comment Block**: Open with `/**` and prefix every continuation line with ` * `. The first line holds a concise description of what the function does, capitalized and ending with a period; the `@brief` tag is not used. Short comments, such as those on `enum` members, may occupy a single line.
+* **Parameter and Return Tags**: Describe every argument with a dedicated `@param` tag and the result with `@return`. Each description starts with a capital letter and ends with a period.
+* **Inline Formatting**: Emphasize literals and keywords with `@b` (e.g., `@b true`, `@b nullptr`) and refer to types or parameters inline with `\p`.
+* **Example**:
+  ```c
+  /**
+   * Set the callback function for the timer overflow event.
+   * @param timer Pointer to a Timer object.
+   * @param callback Callback function.
+   * @param argument Callback function argument.
+   */
+  void timerSetCallback(void *timer, void (*callback)(void *),
+      void *argument);
+  ```
+
+## 17. OOP Approach in C
 
 When implementing object-oriented style in C using the `xcore` framework:
 
