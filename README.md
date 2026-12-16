@@ -12,28 +12,28 @@ CTest is used for testing.
 
 Xcore supports the following platforms:
 
-* **ARM Cortex-M series**:
-  * Cortex-M0
-  * Cortex-M0+
-  * Cortex-M3
-  * Cortex-M4
-  * Cortex-M7
-* **RISC-V RV32**
-* **x86**
+- **ARM Cortex-M series:**
+    - Cortex-M0
+    - Cortex-M0+
+    - Cortex-M3
+    - Cortex-M4
+    - Cortex-M7
+- **RISC-V RV32**
+- **x86**
 
 ## Required Packages
 
 To build and use Xcore, you need the following packages:
 
-* **GCC 13 or newer** — the GNU Compiler Collection, required for
+- **GCC 13 or newer** — the GNU Compiler Collection, required for
   building the x86 version and running unit tests.
-* **ARM GCC 13 or newer** — Arm GNU Toolchain, required for
+- **ARM GCC 13 or newer** — Arm GNU Toolchain, required for
   Cortex-M embedded targets.
-* **RISC-V GCC 13 or newer** — RISC-V GNU Toolchain, required for
+- **RISC-V GCC 13 or newer** — RISC-V GNU Toolchain, required for
   RISC-V embedded targets.
-* **CMake 3.21 or newer** — used for configuring and generating build
+- **CMake 3.21 or newer** — used for configuring and generating build
   systems across platforms.
-* **libcheck** — required for building and running unit tests
+- **libcheck** — required for building and running unit tests
   (optional if tests are disabled).
 
 ## Library Contents
@@ -48,34 +48,34 @@ developers to take advantage of low-level capabilities when available.
 
 A selection of containers with different allocation strategies:
 
-* **Statically allocated** (memory is pre-reserved, no runtime allocation):
-  * Array — fixed-size sequential container
-  * AVL Tree — self-balancing binary search tree
-  * Queue — FIFO structure
-  * Byte Queue — optimized for byte stream handling
-* **Dynamically allocated**:
-  * List — linked list with dynamic memory management
-* **Type-generic statically allocated**:
-  * TG Array — generic fixed-size array
-  * TG Queue — generic FIFO
-* **Type-generic dynamically allocated**:
-  * TG List — generic linked list
+- **Statically allocated** (memory is pre-reserved, no runtime allocation):
+    - Array — fixed-size sequential container
+    - AVL Tree — self-balancing binary search tree
+    - Queue — FIFO structure
+    - Byte Queue — optimized for byte stream handling
+- **Dynamically allocated:**
+    - List — linked list with dynamic memory management
+- **Type-generic statically allocated:**
+    - TG Array — generic fixed-size array
+    - TG Queue — generic FIFO
+- **Type-generic dynamically allocated:**
+    - TG List — generic linked list
 
 ### Basic Interfaces
 
 Core abstractions for building robust applications:
 
-* **OOP implementation in C** — object-oriented patterns using structs
+- **OOP implementation in C** — object-oriented patterns using structs
   and function pointers
-* **Generic I/O interface** — for byte-stream devices (e.g., UART, SPI)
-* **Generic I/O stream** — packet-based communication (e.g., Ethernet)
-* **Date and time handling** — utilities for timestamp operations
-* **Unicode support** — basic UTF-8/UTF-16 handling and string utilities
-* **OS primitives** — abstractions for threading, mutexes, and signaling
+- **Generic I/O interface** — for byte-stream devices (e.g., UART, SPI)
+- **Generic I/O stream** — packet-based communication (e.g., Ethernet)
+- **Date and time handling** — utilities for timestamp operations
+- **Unicode support** — basic UTF-8/UTF-16 handling and string utilities
+- **OS primitives** — abstractions for threading, mutexes, and signaling
   (where available)
-* **File system interface** — portable access to files and directories
+- **File system interface** — portable access to files and directories
   with common operations
-* **CRC implementations** — multiple variants with fixed polynomials
+- **CRC implementations** — multiple variants with fixed polynomials
 
 ## Usage Examples
 
@@ -128,12 +128,12 @@ make install
 
 Customize the build process using the following CMake options:
 
-* **BUILD_TESTING** — enable unit test compilation and inclusion in the build.
-* **XCORE_BITWISE_CRC** — use bitwise CRC implementations to save
+- **BUILD_TESTING** — enable unit test compilation and inclusion in the build.
+- **XCORE_BITWISE_CRC** — use bitwise CRC implementations to save
   Flash/ROM space (slower but smaller).
-* **XCORE_ENTRY_LENGTH** — maximum file name length in file system functions
+- **XCORE_ENTRY_LENGTH** — maximum file name length in file system functions
   (affects internal buffers).
 
 ## Development Guidelines
 
-* Ensure code conforms to the specified [Coding Style Guide](CODING_STYLE.md)
+Ensure code conforms to the specified [Coding Style Guide](CODING_STYLE.md)
